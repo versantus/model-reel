@@ -5,12 +5,13 @@ import type { SidebarConversation } from '../../types/simulation'
 interface ChatGptSidebarProps {
   conversations: SidebarConversation[]
   conversationTitle?: string
+  className?: string
 }
 
-export function ChatGptSidebar({ conversations, conversationTitle }: ChatGptSidebarProps) {
+export function ChatGptSidebar({ conversations, conversationTitle, className }: ChatGptSidebarProps) {
   const activeId = conversations.find((c) => c.isActive)?.id
   return (
-    <div className="w-[260px] bg-gpt-sidebar border-r border-gpt-border-light flex flex-col shrink-0">
+    <div className={cn('w-[260px] max-w-[80vw] bg-gpt-sidebar border-r border-gpt-border-light flex flex-col shrink-0', className)}>
       {/* Top: new chat + search */}
       <div className="p-2 space-y-0.5">
         <SidebarRow icon={PenSquare} label="New chat" shortcut="⌘⇧O" />

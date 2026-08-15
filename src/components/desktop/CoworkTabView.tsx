@@ -10,7 +10,11 @@ import { ThinkingIndicator } from '../shared/ThinkingIndicator'
 import { ToolCallCard } from './ToolCallCard'
 import type { CoworkProgressEvent, CoworkNotificationEvent, ToolCallEvent, ToolResultEvent, ArtifactEvent } from '../../types/simulation'
 
-export function CoworkTabView() {
+interface CoworkTabViewProps {
+  compact?: boolean
+}
+
+export function CoworkTabView({ compact = false }: CoworkTabViewProps) {
   const renderedEvents = useSimulationStore((s) => s.renderedEvents)
   const simulation = useSimulationStore((s) => s.simulation)
   const coworkConfig = simulation?.metadata.coworkConfig
@@ -35,9 +39,8 @@ export function CoworkTabView() {
   }
 
   return (
-    <div className="h-full flex">
-      {/* Left sidebar with tasks */}
-      <CoworkLeftSidebar taskTitle={coworkConfig?.taskTitle || ''} />
+    <div className="h-full flex min-w-0 overflow-x-hidden">
+      {!compact && <CoworkLeftSidebar taskTitle={coworkConfig?.taskTitle || ''} />}
 
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0 bg-claude-surface">
@@ -49,8 +52,8 @@ export function CoworkTabView() {
         </div>
 
         {/* Messages */}
-        <div ref={scrollRef} className="flex-1 overflow-y-auto custom-scrollbar">
-          <div className="max-w-[680px] mx-auto px-6 py-6 space-y-5">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar">
+          <div className={`max-w-[680px] mx-auto w-full min-w-0 space-y-5 ${compact ? 'px-4 py-4' : 'px-6 py-6'}`}>
             {renderedEvents.map((re) => {
               const { event, progress, isComplete } = re
               if (event.type === 'user-message') {
@@ -85,8 +88,8 @@ export function CoworkTabView() {
         </div>
 
         {/* Input */}
-        <div className="px-6 pb-2">
-          <div className="max-w-[680px] mx-auto">
+        <div className={compact ? 'px-4 pb-2' : 'px-6 pb-2'}>
+          <div className="max-w-[680px] mx-auto min-w-0">
             <ChatInputBar modelName="Opus 4.6" placeholder="Reply..." />
           </div>
         </div>
@@ -97,8 +100,7 @@ export function CoworkTabView() {
         </div>
       </div>
 
-      {/* Right sidebar */}
-      <CoworkRightSidebar steps={progressSteps} artifacts={artifacts} folderPath={coworkConfig?.folderPath} />
+      {!compact && <CoworkRightSidebar steps={progressSteps} artifacts={artifacts} folderPath={coworkConfig?.folderPath} />}
     </div>
   )
 }

@@ -616,3 +616,17 @@ Before submitting a simulation JSON, verify:
 - [ ] `permission-response` response is one of: `"allow"`, `"deny"`, `"allow-always"`
 - [ ] Word/PDF content using `---PAGE---` has the separator on its own line
 - [ ] JSON is valid (no trailing commas, proper quoting)
+
+---
+
+## Play mode and deep links
+
+Playback URLs are not part of the simulation JSON. They control how a demo is shown:
+
+| URL | Wide desktop | Phone (~390px) |
+|-----|--------------|----------------|
+| `/?demo=<id>` | Simulated macOS desktop (unchanged) | Phone-fit play mode: chat column + pinned playback bar |
+| `/?demo=<id>&embed=1` | Play mode | Play mode |
+| `/play?demo=<id>` | Play mode | Play mode |
+
+Play mode hides window chrome, traffic lights, wallpaper, and the product sidebar. It does not change event JSON or the desktop editor. Full layout rules: `docs/play-mode.md`.

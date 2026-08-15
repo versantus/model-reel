@@ -22,14 +22,14 @@ export function ChatGptMessage({ role, content, progress, isComplete, attachment
     return (
       <div className="flex flex-col items-end gap-1.5">
         {attachments && attachments.length > 0 && (
-          <div className="flex flex-wrap justify-end gap-2 max-w-[85%]">
+            <div className="flex flex-wrap justify-end gap-2 max-w-[85%] min-w-0">
             {attachments.map((att, i) => (
               <AttachmentChip key={i} attachment={att} />
             ))}
           </div>
         )}
         {content && (
-          <div className="bg-gpt-user-bubble rounded-3xl px-5 py-2.5 text-[15px] text-gpt-text leading-relaxed max-w-[85%] whitespace-pre-wrap">
+          <div className="bg-gpt-user-bubble rounded-3xl px-5 py-2.5 text-[15px] text-gpt-text leading-relaxed max-w-[85%] min-w-0 break-words whitespace-pre-wrap">
             {visibleContent}
           </div>
         )}
@@ -39,7 +39,7 @@ export function ChatGptMessage({ role, content, progress, isComplete, attachment
 
   return (
     <div className="group">
-      <div className="text-[15px] text-gpt-text leading-[1.75]">
+      <div className="text-[15px] text-gpt-text leading-[1.75] min-w-0 break-words">
         <MarkdownRenderer content={visibleContent} variant="chat" />
         {!isComplete && progress < 1 && (
           <span className="cursor-blink inline-block w-[3px] h-[18px] bg-gpt-text ml-0.5 align-middle rounded-[1px]" />
@@ -67,7 +67,7 @@ function AttachmentChip({ attachment }: { attachment: MessageAttachment }) {
     : label
 
   return (
-    <div className="flex items-center gap-3 bg-gpt-user-bubble border border-gpt-border rounded-2xl px-3 py-2.5 max-w-[320px]">
+    <div className="flex items-center gap-3 bg-gpt-user-bubble border border-gpt-border rounded-2xl px-3 py-2.5 max-w-full">
       <div className={`w-10 h-10 rounded-lg flex items-center justify-center shrink-0 ${tint}`}>
         <Icon className="w-5 h-5 text-white" strokeWidth={1.8} />
       </div>
