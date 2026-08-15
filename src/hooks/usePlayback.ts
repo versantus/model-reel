@@ -35,7 +35,7 @@ export function usePlayback() {
       onEventProgress: (event, progress) => {
         updateEventProgress(event.id, progress)
       },
-      onEventComplete: (event, _index) => {
+      onEventComplete: (event) => {
         completeEvent(event.id)
         if (event.type === 'artifact' && !isPlayModeActiveNow()) {
           const artifact = event as ArtifactEvent
