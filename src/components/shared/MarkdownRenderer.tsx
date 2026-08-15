@@ -13,7 +13,7 @@ export function MarkdownRenderer({ content, className, variant = 'terminal' }: M
   const isTerminal = variant === 'terminal'
 
   return (
-    <div className={className}>
+    <div className={`min-w-0 max-w-full overflow-x-auto ${className ?? ''}`}>
     <ReactMarkdown
       components={{
         code({ className: codeClassName, children, ...props }: ComponentPropsWithoutRef<'code'> & { inline?: boolean }) {
@@ -42,6 +42,8 @@ export function MarkdownRenderer({ content, className, variant = 'terminal' }: M
                 margin: '8px 0',
                 borderRadius: '6px',
                 fontSize: '13px',
+                maxWidth: '100%',
+                overflowX: 'auto',
                 ...(isTerminal ? { background: '#1a1a2e' } : {}),
               }}
             >

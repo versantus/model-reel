@@ -9,7 +9,11 @@ import { ChatInputBar } from './ChatInputBar'
 import { ThinkingIndicator } from '../shared/ThinkingIndicator'
 import type { ArtifactEvent } from '../../types/simulation'
 
-export function ChatTabView() {
+interface ChatTabViewProps {
+  compact?: boolean
+}
+
+export function ChatTabView({ compact = false }: ChatTabViewProps) {
   const renderedEvents = useSimulationStore((s) => s.renderedEvents)
   const simulation = useSimulationStore((s) => s.simulation)
   const chatConfig = simulation?.metadata.chatConfig
@@ -26,9 +30,8 @@ export function ChatTabView() {
     .map((re) => re.event as ArtifactEvent)
 
   return (
-    <div className="h-full flex">
-      {/* Left icon sidebar */}
-      <ChatLeftSidebar />
+    <div className="h-full flex min-w-0 overflow-x-hidden">
+      {!compact && <ChatLeftSidebar />}
 
       {/* Main content */}
       <div className="flex-1 flex flex-col min-w-0 min-h-0 bg-claude-surface">
@@ -40,8 +43,8 @@ export function ChatTabView() {
         )}
 
         {/* Messages */}
-        <div ref={scrollRef} className="flex-1 overflow-y-auto custom-scrollbar">
-          <div className="max-w-[680px] mx-auto px-6 py-6 space-y-5">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar">
+          <div className={`max-w-[680px] mx-auto w-full min-w-0 space-y-5 ${compact ? 'px-4 py-4' : 'px-6 py-6'}`}>
             {renderedEvents.map((re) => {
               const { event, progress, isComplete } = re
               if (event.type === 'user-message') {
@@ -62,8 +65,8 @@ export function ChatTabView() {
         </div>
 
         {/* Claude starburst + input */}
-        <div className="px-6 pb-2">
-          <div className="max-w-[680px] mx-auto">
+        <div className={compact ? 'px-4 pb-2' : 'px-6 pb-2'}>
+          <div className="max-w-[680px] mx-auto min-w-0">
             {/* Starburst icon */}
             <div className="flex justify-start mb-3">
               <ClaudeStarburst />
@@ -80,8 +83,7 @@ export function ChatTabView() {
         </div>
       </div>
 
-      {/* Right sidebar */}
-      <ChatRightSidebar artifacts={artifacts} />
+      {!compact && <ChatRightSidebar artifacts={artifacts} />}
     </div>
   )
 }

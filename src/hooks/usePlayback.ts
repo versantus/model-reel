@@ -5,6 +5,7 @@ import { usePlaybackStore } from '../store/playback-store'
 import { useChromeStore } from '../store/chrome-store'
 import { useDocumentStore } from '../store/document-store'
 import type { ArtifactEvent } from '../types/simulation'
+import { isPlayModeActiveNow } from '../play/play-mode'
 
 export function usePlayback() {
   const engineRef = useRef<PlaybackEngine | null>(null)
@@ -36,7 +37,7 @@ export function usePlayback() {
       },
       onEventComplete: (event, _index) => {
         completeEvent(event.id)
-        if (event.type === 'artifact') {
+        if (event.type === 'artifact' && !isPlayModeActiveNow()) {
           const artifact = event as ArtifactEvent
           if (artifact.artifactType === 'word' || artifact.artifactType === 'pdf') {
             openDocument(artifact)

@@ -18,7 +18,7 @@ export function ChatMessage({ role, content, progress, isComplete }: ChatMessage
 
   if (role === 'user') {
     return (
-      <div className="bg-claude-user-bubble rounded-2xl px-5 py-4 text-[14px] text-claude-text leading-relaxed">
+      <div className="bg-claude-user-bubble rounded-2xl px-5 py-4 text-[14px] text-claude-text leading-relaxed break-words min-w-0">
         {visibleContent}
       </div>
     )

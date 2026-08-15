@@ -84,6 +84,18 @@ html, body, #root {
   -moz-osx-font-smoothing: grayscale;
 }
 
+html.play-mode,
+html.play-mode body,
+html.play-mode #root {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+.play-shell {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
 /* Scrollbar */
 .custom-scrollbar::-webkit-scrollbar { width: 6px; }
 .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }

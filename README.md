@@ -79,6 +79,10 @@ When a simulation includes HTML artifacts (websites, apps, dashboards), clicking
 - Progress bar with event counter
 - Edit button to switch to the simulation editor
 
+### Phone-fit play mode
+
+On a phone (~390px) — or with `?embed=1` / `/play` — demos play as a chat column only: no macOS wallpaper, window chrome, or traffic lights. The product sidebar is hidden behind a menu. The playback bar stays on screen. The same `?demo=` link still uses the full desktop simulation on a wide screen. See [docs/play-mode.md](docs/play-mode.md).
+
 ## Getting Started
 
 ### Prerequisites
@@ -223,9 +227,11 @@ src/
 │   │   ├── CoworkTabView.tsx    # Claude Cowork task view
 │   │   └── ChromeWindow.tsx     # Simulated Chrome browser
 │   ├── editor/                  # Simulation editor components
+│   ├── player/                  # Phone-fit play shell (no Mac chrome)
 │   ├── shared/                  # MarkdownRenderer, StreamingText, etc.
 │   └── layout/                  # PlaybackControls
-├── hooks/                       # usePlayback, useAutoScroll, useKeyboardShortcuts
+├── hooks/                       # usePlayback, useAutoScroll, useKeyboardShortcuts, usePlayMode
+├── play/                        # Phone-fit / embed play-mode detection
 └── utils/                       # Sample data, helpers
 ```
 
@@ -260,7 +266,7 @@ Ideas for future simulated windows and features. Contributions welcome!
 ### Platform Features
 
 - **Recording / Export** — Export playback as video (WebM/MP4) or animated GIF for sharing
-- **Embed Mode** — Minimal iframe-embeddable player for docs and blog posts
+- **Embed Mode** — `?embed=1` or `/play` for a phone-fit, iframe-ready player (chat column + playback bar)
 - **Collaborative Editing** — Real-time multiplayer simulation editing
 - **Template Library** — Community-shared simulation templates
 - **Custom Themes** — Match different OS versions or brand guidelines

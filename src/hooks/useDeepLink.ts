@@ -12,9 +12,7 @@ export function useDeepLink() {
     const slug = params.get(PARAM)
     if (!slug) return
 
-    const match = allDemos.find(
-      (d) => d.sim.id === slug || slugify(d.sim.title) === slug,
-    )
+    const match = findDemoBySlug(slug, allDemos)
     if (!match) return
 
     const { loadSimulation, resetPlayback } = useSimulationStore.getState()
@@ -41,7 +39,14 @@ export function updateDeepLink(sim: { id: string } | null) {
   window.history.replaceState({}, '', url.toString())
 }
 
-function slugify(s: string): string {
+export function findDemoBySlug<T extends { sim: { id: string; title: string } }>(
+  slug: string,
+  demos: T[],
+): T | undefined {
+  return demos.find((d) => d.sim.id === slug || slugify(d.sim.title) === slug)
+}
+
+export function slugify(s: string): string {
   return s
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')

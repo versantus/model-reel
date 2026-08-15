@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { useSimulationStore } from '../../store/simulation-store'
 import { useChromeStore } from '../../store/chrome-store'
 import { useDocumentStore } from '../../store/document-store'
@@ -10,30 +11,54 @@ import { ChatGptTopBar } from './ChatGptTopBar'
 import { ChatGptCodeInterpreter } from './ChatGptCodeInterpreter'
 import type { ArtifactEvent } from '../../types/simulation'
 
-export function ChatGptTabView() {
+interface ChatGptTabViewProps {
+  compact?: boolean
+}
+
+export function ChatGptTabView({ compact = false }: ChatGptTabViewProps) {
   const renderedEvents = useSimulationStore((s) => s.renderedEvents)
   const simulation = useSimulationStore((s) => s.simulation)
   const gptConfig = simulation?.metadata.gptConfig
   const scrollRef = useAutoScroll([renderedEvents.length, renderedEvents[renderedEvents.length - 1]?.progress])
+  const [sidebarOpen, setSidebarOpen] = useState(false)
 
   if (!simulation || simulation.productType !== 'chatgpt') {
     return <ChatGptLanding />
   }
 
   const modelName = gptConfig?.modelName || 'ChatGPT 5'
+  const sidebar = (
+    <ChatGptSidebar
+      conversations={gptConfig?.sidebarConversations || []}
+      conversationTitle={gptConfig?.conversationTitle}
+      className={compact ? 'h-full shadow-xl' : undefined}
+    />
+  )
 
   return (
-    <div className="h-full flex bg-gpt-bg">
-      <ChatGptSidebar
-        conversations={gptConfig?.sidebarConversations || []}
-        conversationTitle={gptConfig?.conversationTitle}
-      />
+    <div className="h-full flex bg-gpt-bg min-w-0 overflow-x-hidden relative">
+      {!compact && sidebar}
+      {compact && sidebarOpen && (
+        <>
+          <button
+            type="button"
+            className="absolute inset-0 bg-black/30 z-30"
+            aria-label="Close chats"
+            onClick={() => setSidebarOpen(false)}
+          />
+          <div className="absolute inset-y-0 left-0 z-40">{sidebar}</div>
+        </>
+      )}
 
       <div className="flex-1 flex flex-col min-w-0 min-h-0">
-        <ChatGptTopBar modelName={modelName} />
+        <ChatGptTopBar
+          modelName={modelName}
+          compact={compact}
+          onMenuClick={compact ? () => setSidebarOpen(true) : undefined}
+        />
 
-        <div ref={scrollRef} className="flex-1 overflow-y-auto custom-scrollbar">
-          <div className="max-w-[768px] mx-auto px-6 py-8 space-y-6">
+        <div ref={scrollRef} className="flex-1 overflow-y-auto overflow-x-hidden custom-scrollbar">
+          <div className={`mx-auto w-full min-w-0 space-y-6 ${compact ? 'max-w-[768px] px-4 py-5' : 'max-w-[768px] px-6 py-8'}`}>
             {renderedEvents.map((re) => {
               const { event, progress, isComplete } = re
               if (event.type === 'user-message') {
@@ -56,8 +81,8 @@ export function ChatGptTabView() {
           </div>
         </div>
 
-        <div className="px-6 pb-4">
-          <div className="max-w-[768px] mx-auto">
+        <div className={compact ? 'px-4 pb-3' : 'px-6 pb-4'}>
+          <div className="max-w-[768px] mx-auto min-w-0">
             <ChatGptInputBar />
             <div className="text-center pt-2">
               <span className="text-[11px] text-gpt-text-tertiary">
@@ -105,16 +130,16 @@ function GptArtifactCard({ event }: { event: ArtifactEvent }) {
     : 'Document · ' + event.artifactType.toUpperCase()
 
   return (
-    <div className="border border-gpt-border rounded-2xl p-4 bg-gpt-bg my-3 hover:bg-gpt-sidebar-hover transition-colors cursor-pointer" onClick={handleOpen}>
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-3">
+    <div className="border border-gpt-border rounded-2xl p-4 bg-gpt-bg my-3 hover:bg-gpt-sidebar-hover transition-colors cursor-pointer min-w-0" onClick={handleOpen}>
+      <div className="flex items-center justify-between gap-3 min-w-0">
+        <div className="flex items-center gap-3 min-w-0">
           <div className="w-10 h-10 rounded-lg bg-gpt-sidebar flex items-center justify-center text-gpt-text-secondary">
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
             </svg>
           </div>
           <div>
-            <p className="text-[14px] font-medium text-gpt-text">{event.title}</p>
+            <p className="text-[14px] font-medium text-gpt-text truncate">{event.title}</p>
             <p className="text-[12px] text-gpt-text-tertiary">{typeLabel}</p>
           </div>
         </div>
